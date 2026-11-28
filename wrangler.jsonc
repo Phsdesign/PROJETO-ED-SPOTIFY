@@ -1,6 +1,6 @@
 {
   // Deploy: npm run deploy
-  "name": "rodizio",
+  "name": "familia-spotify",
   "main": "worker/index.ts",
   "compatibility_date": "2025-09-01",
   "assets": {
@@ -14,7 +14,7 @@
     "SUPABASE_URL": "https://ermpwhgzkekwegowjzmf.supabase.co",
     "SUPABASE_ANON_KEY": "sb_publishable_tMFNQVxAAbYNT0P9rZyhrA_MACAMxOD"
   }
-  // Backup semanal (opcional): crie o bucket com `npx wrangler r2 bucket create rodizio-backups`,
+  // Backup semanal (opcional): crie o bucket com `npx wrangler r2 bucket create familia-spotify-backups`,
   // descomente abaixo e rode `npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY`.
-  // ,"r2_buckets": [{ "binding": "BACKUPS", "bucket_name": "rodizio-backups" }]
+  // ,"r2_buckets": [{ "binding": "BACKUPS", "bucket_name": "familia-spotify-backups" }]
 }

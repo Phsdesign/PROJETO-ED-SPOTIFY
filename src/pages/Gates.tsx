@@ -135,8 +135,8 @@ function RemoteAdmin() {
   if (db === null)
     return (
       <Message
-        title="Nenhum grupo nesta conta"
-        text={`A conta ${session.user.email} ainda não tem grupo. Rode o seed.sql no Supabase com este e-mail.`}
+        title="Sem acesso ao painel"
+        text={`A conta ${session.user.email} não é dona do grupo. Saia e entre com a conta do dono.`}
         action={
           <button onClick={logout} className="rounded-full border border-line-strong px-5 py-2.5 text-sm font-bold hover:border-ink">
             Sair

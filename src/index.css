@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-page: #121212;
+  --color-deep: #000000;
+  --color-surface: #181818;
+  --color-elevated: #1f1f1f;
+  --color-hover: #282828;
+  --color-line: #2a2a2a;
+  --color-brand: #1ed760;
+  --color-brand-dark: #1db954;
+  --color-pending: #f59e0b;
+  --color-danger: #f15e6c;
+  --color-muted: #b3b3b3;
+  --color-subtle: #7a7a7a;
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--color-deep);
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection {
+    background: var(--color-brand);
+    color: #000;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #3a3a3a transparent;
+}
+
+@utility safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.animate-rise {
+  animation: rise 0.35s ease-out both;
+}
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq 0.9s ease-in-out infinite;
+}

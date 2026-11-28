@@ -1,0 +1,20 @@
+{
+  // Deploy: npm run deploy
+  "name": "rodizio",
+  "main": "worker/index.ts",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  // Todo dia às 06:17 (horário de Brasília = 09:17 UTC)
+  "triggers": { "crons": ["17 9 * * *"] },
+  "vars": {
+    "SUPABASE_URL": "https://SEU-PROJETO.supabase.co",
+    "SUPABASE_ANON_KEY": "sua-chave-anon-publica"
+  }
+  // Backup semanal (opcional): crie o bucket com `npx wrangler r2 bucket create rodizio-backups`,
+  // descomente abaixo e rode `npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY`.
+  // ,"r2_buckets": [{ "binding": "BACKUPS", "bucket_name": "rodizio-backups" }]
+}

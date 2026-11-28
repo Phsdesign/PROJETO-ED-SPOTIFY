@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { btnPrimary, inputCls } from '../../components/Sheet'
 import { remoteEnabled, supabase, useHashRouter } from '../../lib/supabase'
 
-export const BRAND = 'Rodízio'
+export const BRAND = 'Família Spotify'
 
 /** onLocalLogin só é usado no modo prévia (sem Supabase). */
 export default function Login({ onLocalLogin }: { onLocalLogin?: (email: string) => void }) {

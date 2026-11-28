@@ -144,7 +144,7 @@ export function AdminGate() {
 export function RootRedirect() {
   return (
     <Message
-      title="Rodízio"
+      title="Família Spotify"
       text="Abra o link do grupo que o dono mandou. Se você é o dono, entre no painel."
       action={
         <Link to="/painel" className="rounded-full bg-brand px-6 py-3 font-bold text-white">

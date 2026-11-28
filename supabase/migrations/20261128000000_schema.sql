@@ -159,7 +159,8 @@ grant execute on function public.get_public_group(text, text) to anon, authentic
 
 -- Consulta leve usada pelo cron do Cloudflare para o projeto Free não pausar.
 create or replace function public.keep_alive()
-returns integer language sql stable as $$ select count(*)::int from public.groups $$;
+returns integer language sql stable security definer set search_path = public
+as $$ select case when exists (select 1 from public.groups) then 1 else 0 end $$;
 grant execute on function public.keep_alive() to anon, authenticated;
 
 -- =========================================================

@@ -21,7 +21,7 @@ export const useAuth = () => useContext(AuthCtx)
 
 function SyncBadge() {
   const { mode, sync } = useStore()
-  if (mode === 'local') return <span className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-muted">Prévia</span>
+  if (mode === 'local') return <span className="rounded-full bg-black/[0.05] px-2 py-0.5 text-[11px] font-semibold text-muted">Prévia</span>
   if (sync === 'saving') return <span className="flex items-center gap-1 text-[11px] font-semibold text-muted"><Loader2 size={12} className="animate-spin" /> Salvando</span>
   if (sync === 'error') return <span className="flex items-center gap-1 text-[11px] font-semibold text-danger"><CloudOff size={12} /> Erro ao salvar</span>
   return <span className="flex items-center gap-1 text-[11px] font-semibold text-brand"><Cloud size={12} /> Salvo</span>
@@ -55,7 +55,7 @@ export default function AdminShell() {
                   to={to}
                   end={end}
                   className={({ isActive }) =>
-                    `flex items-center gap-4 rounded-md px-3 py-2.5 font-bold transition ${isActive ? 'text-white' : 'text-muted hover:text-white'}`
+                    `flex items-center gap-4 rounded-md px-3 py-2.5 font-bold transition ${isActive ? 'text-ink' : 'text-muted hover:text-ink'}`
                   }
                 >
                   <Icon size={22} /> {label}
@@ -74,7 +74,7 @@ export default function AdminShell() {
             </Link>
             <div className="mt-auto flex items-center justify-between gap-2 px-2 pt-4 text-xs text-subtle">
               <span className="truncate">{email}</span>
-              <button onClick={logout} className="flex items-center gap-1 font-semibold hover:text-white">
+              <button onClick={logout} className="flex items-center gap-1 font-semibold hover:text-ink">
                 <LogOut size={14} /> Sair
               </button>
             </div>
@@ -83,9 +83,9 @@ export default function AdminShell() {
 
         {/* Conteúdo */}
         <div className="min-w-0 flex-1 overflow-hidden bg-page md:rounded-lg">
-          <header className="sticky top-0 z-30 flex items-center justify-between bg-page/90 px-5 py-3 backdrop-blur md:hidden">
+          <header className="sticky top-0 z-30 flex items-center justify-between bg-white/90 border-b border-line px-5 py-3 backdrop-blur md:hidden">
             <span className="flex items-center gap-2 text-lg font-bold">{current?.label ?? BRAND} <SyncBadge /></span>
-            <Link to="/" className="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold">
+            <Link to="/" className="flex items-center gap-1.5 rounded-full bg-black/[0.05] px-3 py-1.5 text-xs font-bold">
               Página do grupo <ExternalLink size={13} />
             </Link>
           </header>
@@ -95,14 +95,14 @@ export default function AdminShell() {
         </div>
 
         {/* Abas inferiores (celular) */}
-        <nav className="safe-bottom fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 bg-gradient-to-t from-black via-black/95 to-black/80 pt-2 backdrop-blur md:hidden">
+        <nav className="safe-bottom fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 bg-gradient-to-t from-white via-white/95 to-white/90 border-t border-line pt-2 backdrop-blur md:hidden">
           {NAV.map(({ to, label, icon: Icon, end }) => (
             <NavLink
               key={to}
               to={to}
               end={end}
               className={({ isActive }) =>
-                `flex flex-col items-center gap-1 pb-2 text-[11px] font-semibold ${isActive ? 'text-white' : 'text-muted'}`
+                `flex flex-col items-center gap-1 pb-2 text-[11px] font-semibold ${isActive ? 'text-ink' : 'text-muted'}`
               }
             >
               <Icon size={23} /> {label}
@@ -116,8 +116,8 @@ export default function AdminShell() {
 
 export function PageHeader({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: React.ReactNode }) {
   return (
-    <div className="bg-gradient-to-b from-[#1f4d33] to-page px-5 pt-6 pb-6 md:px-8 md:pt-10">
-      {eyebrow && <p className="text-sm font-semibold text-white/70">{eyebrow}</p>}
+    <div className="bg-gradient-to-b from-brand/10 to-page px-5 pt-6 pb-6 md:px-8 md:pt-10">
+      {eyebrow && <p className="text-sm font-semibold text-muted">{eyebrow}</p>}
       <h1 className="mt-1 text-3xl font-black tracking-tight md:text-5xl">{title}</h1>
       {children}
     </div>

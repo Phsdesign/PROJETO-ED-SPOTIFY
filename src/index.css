@@ -2,31 +2,36 @@
 
 @theme {
   --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
-  --color-page: #121212;
-  --color-deep: #000000;
-  --color-surface: #181818;
-  --color-elevated: #1f1f1f;
-  --color-hover: #282828;
-  --color-line: #2a2a2a;
-  --color-brand: #1ed760;
-  --color-brand-dark: #1db954;
-  --color-pending: #f59e0b;
-  --color-danger: #f15e6c;
-  --color-muted: #b3b3b3;
-  --color-subtle: #7a7a7a;
+  --color-page: #f2f3f6;
+  --color-deep: #e9ebf0;
+  --color-surface: #ffffff;
+  --color-elevated: #ffffff;
+  --color-hover: #f3f4f6;
+  --color-line: #eceef2;
+  --color-line-strong: #d5d9e0;
+  --color-ink: #16181d;
+  --color-brand: #16a34a;
+  --color-brand-dark: #15803d;
+  --color-due: #ff8a00;
+  --color-price: #4338ff;
+  --color-qr: #a855f7;
+  --color-pending: #d97706;
+  --color-danger: #e5484d;
+  --color-muted: #5f6673;
+  --color-subtle: #8c93a0;
 }
 
 @layer base {
   html,
   body {
-    background: var(--color-deep);
-    color: #fff;
+    background: var(--color-page);
+    color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
   }
   ::selection {
     background: var(--color-brand);
-    color: #000;
+    color: #fff;
   }
   button {
     cursor: pointer;
@@ -35,7 +40,7 @@
 
 @utility scrollbar-thin {
   scrollbar-width: thin;
-  scrollbar-color: #3a3a3a transparent;
+  scrollbar-color: #c9cdd4 transparent;
 }
 
 @utility safe-bottom {
@@ -63,4 +68,8 @@
 .eq-bar {
   transform-origin: bottom;
   animation: eq 0.9s ease-in-out infinite;
+}
+
+@utility shadow-soft {
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 10px 30px -12px rgba(16, 24, 40, 0.14);
 }

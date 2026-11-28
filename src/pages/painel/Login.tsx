@@ -47,8 +47,8 @@ export default function Login({ onLocalLogin }: { onLocalLogin?: (email: string)
   }
 
   return (
-    <div className="grid min-h-dvh place-items-center bg-gradient-to-b from-[#1f4d33] via-page to-deep px-5">
-      <div className="w-full max-w-[420px] rounded-2xl bg-deep/80 p-8 shadow-2xl md:p-10">
+    <div className="grid min-h-dvh place-items-center bg-gradient-to-b from-brand/10 via-page to-deep px-5">
+      <div className="w-full max-w-[420px] rounded-2xl bg-white shadow-soft p-8 shadow-2xl md:p-10">
         <div className="flex items-center justify-center gap-2.5 text-2xl font-black tracking-tight">
           <span className="grid size-9 place-items-center rounded-full bg-brand">
             <span className="size-3.5 rounded-full bg-black" />
@@ -81,7 +81,7 @@ export default function Login({ onLocalLogin }: { onLocalLogin?: (email: string)
               {busy ? 'Entrando...' : usePassword ? 'Entrar' : 'Receber link de acesso'}
             </button>
             {remoteEnabled && (
-              <button type="button" onClick={() => setUsePassword((v) => !v)} className="w-full text-center text-sm font-semibold text-muted hover:text-white">
+              <button type="button" onClick={() => setUsePassword((v) => !v)} className="w-full text-center text-sm font-semibold text-muted hover:text-ink">
                 {usePassword ? 'Prefiro receber um link por e-mail' : 'Entrar com senha'}
               </button>
             )}
@@ -92,7 +92,7 @@ export default function Login({ onLocalLogin }: { onLocalLogin?: (email: string)
               <Mail size={26} />
             </div>
             <p className="mt-4 text-sm text-muted">
-              Enviamos um link para <strong className="text-white">{email}</strong>. Abra o e-mail neste aparelho para entrar.
+              Enviamos um link para <strong className="text-ink">{email}</strong>. Abra o e-mail neste aparelho para entrar.
             </p>
             {!remoteEnabled && (
               <button onClick={() => onLocalLogin?.(email)} className={`${btnPrimary} mt-6 w-full py-3.5`}>
@@ -100,14 +100,14 @@ export default function Login({ onLocalLogin }: { onLocalLogin?: (email: string)
               </button>
             )}
             {remoteEnabled && (
-              <button onClick={() => setSent(false)} className="mt-6 text-sm font-semibold text-muted hover:text-white">
+              <button onClick={() => setSent(false)} className="mt-6 text-sm font-semibold text-muted hover:text-ink">
                 Usar outro e-mail
               </button>
             )}
           </div>
         )}
 
-        <Link to="/" className="mt-8 flex items-center justify-center gap-1.5 text-sm font-semibold text-muted hover:text-white">
+        <Link to="/" className="mt-8 flex items-center justify-center gap-1.5 text-sm font-semibold text-muted hover:text-ink">
           <ArrowLeft size={15} /> Voltar
         </Link>
       </div>

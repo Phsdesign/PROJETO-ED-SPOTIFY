@@ -16,7 +16,7 @@ export function ExportButton({ cycleId, variant = 'icon' }: { cycleId?: string; 
     if (!ref.current) return
     setBusy(true)
     try {
-      const url = await toPng(ref.current, { pixelRatio: 2, cacheBust: true, backgroundColor: '#121212' })
+      const url = await toPng(ref.current, { pixelRatio: 2, cacheBust: true, backgroundColor: '#f2f3f6' })
       const a = document.createElement('a')
       a.href = url
       a.download = `${db.group.slug}-ano-${cycle.yearNumber}.png`
@@ -35,7 +35,7 @@ export function ExportButton({ cycleId, variant = 'icon' }: { cycleId?: string; 
         <button
           onClick={run}
           disabled={busy}
-          className="grid size-11 place-items-center rounded-full text-muted transition hover:scale-105 hover:text-white disabled:opacity-50"
+          className="grid size-11 place-items-center rounded-full text-muted transition hover:scale-105 hover:text-ink disabled:opacity-50"
           aria-label="Baixar cartão em imagem"
           title="Baixar cartão em imagem"
         >
@@ -45,7 +45,7 @@ export function ExportButton({ cycleId, variant = 'icon' }: { cycleId?: string; 
         <button
           onClick={run}
           disabled={busy}
-          className="flex items-center gap-2 rounded-full border border-[#535353] px-4 py-2 text-sm font-bold transition hover:border-white disabled:opacity-50"
+          className="flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm font-bold transition hover:border-ink disabled:opacity-50"
         >
           <Download size={16} /> {busy ? 'Gerando...' : 'Baixar cartão (PNG)'}
         </button>

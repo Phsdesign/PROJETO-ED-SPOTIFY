@@ -31,13 +31,13 @@ export default function Home() {
   ]
 
   return (
-    <div className="bg-gradient-to-b from-[#1f4d33] via-page to-page px-5 pt-6 md:px-8 md:pt-10" style={{ backgroundSize: '100% 420px', backgroundRepeat: 'no-repeat' }}>
+    <div className="bg-gradient-to-b from-brand/10 via-page to-page px-5 pt-6 md:px-8 md:pt-10" style={{ backgroundSize: '100% 420px', backgroundRepeat: 'no-repeat' }}>
       <h1 className="text-3xl font-black tracking-tight md:text-4xl">{greeting()}</h1>
-      <button onClick={() => setRenaming(true)} className="group mt-1 flex items-center gap-2 text-left text-sm text-white/70 hover:text-white">
+      <button onClick={() => setRenaming(true)} className="group mt-1 flex items-center gap-2 text-left text-sm text-muted hover:text-ink">
         <span>
           {db.group.name} • {v.cycle.label}
         </span>
-        <span className="flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-xs font-bold text-white group-hover:bg-white/20">
+        <span className="flex items-center gap-1 rounded-full bg-black/[0.05] px-2.5 py-1 text-xs font-bold text-ink group-hover:bg-black/10">
           <Pencil size={12} /> Renomear
         </span>
       </button>
@@ -45,8 +45,8 @@ export default function Home() {
       {/* Atalhos estilo Spotify */}
       <div className="mt-6 grid grid-cols-1 gap-2 sm:grid-cols-3">
         {shortcuts.map(({ to, label, icon: Icon }) => (
-          <Link key={to} to={to} className="group flex items-center gap-3 overflow-hidden rounded-md bg-white/10 pr-3 transition hover:bg-white/20">
-            <span className="grid size-14 shrink-0 place-items-center bg-white/10">
+          <Link key={to} to={to} className="group flex items-center gap-3 overflow-hidden rounded-md bg-black/[0.05] pr-3 transition hover:bg-black/10">
+            <span className="grid size-14 shrink-0 place-items-center bg-black/[0.05]">
               <Icon size={22} />
             </span>
             <span className="flex-1 truncate text-sm font-bold">{label}</span>
@@ -58,7 +58,7 @@ export default function Home() {
       <div className="mt-8 grid gap-4 lg:grid-cols-3">
         <NowCard />
 
-        <div className="rounded-xl bg-surface p-5">
+        <div className="rounded-xl bg-surface shadow-soft p-5">
           <p className="text-xs font-bold tracking-wider text-muted uppercase">Recebido no ciclo</p>
           <p className="mt-2 text-3xl font-extrabold tracking-tight">{brl(v.paidCents)}</p>
           <p className="text-sm text-muted">de {brl(v.totalCents)} no ano</p>
@@ -71,7 +71,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="rounded-xl bg-surface p-5">
+        <div className="rounded-xl bg-surface shadow-soft p-5">
           <p className="text-xs font-bold tracking-wider text-muted uppercase">Situação</p>
           {v.overdue.length ? (
             <>
@@ -91,10 +91,10 @@ export default function Home() {
       </div>
 
       <div className="mt-10">
-        <SectionTitle action={<Link to="/painel/ciclo" className="text-sm font-bold text-muted hover:text-white hover:underline">Ver ciclo</Link>}>
+        <SectionTitle action={<Link to="/painel/ciclo" className="text-sm font-bold text-muted hover:text-ink hover:underline">Ver ciclo</Link>}>
           Próximos pagamentos
         </SectionTitle>
-        <ul className="divide-y divide-line rounded-xl bg-surface">
+        <ul className="divide-y divide-line rounded-xl bg-surface shadow-soft">
           {upcoming.map((r) => {
             const m = v.member(r.memberId)
             return (
@@ -109,7 +109,7 @@ export default function Home() {
                 <StatusPill status={r.status} />
                 <button
                   onClick={() => toggleStatus(r.id)}
-                  className="hidden items-center gap-1.5 rounded-full bg-brand px-3.5 py-2 text-sm font-bold text-black transition hover:scale-105 sm:inline-flex"
+                  className="hidden items-center gap-1.5 rounded-full bg-brand px-3.5 py-2 text-sm font-bold text-white transition hover:scale-105 sm:inline-flex"
                 >
                   <Check size={15} strokeWidth={3} /> Marcar pago
                 </button>

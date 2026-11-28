@@ -57,7 +57,7 @@ export function CoverMosaic({ members, size = 'lg' }: { members: Member[]; size?
 }
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <section className={`rounded-xl bg-surface p-5 ${className}`}>{children}</section>
+  return <section className={`rounded-xl bg-surface shadow-soft p-5 ${className}`}>{children}</section>
 }
 
 export function SectionTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
@@ -84,7 +84,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div className="pointer-events-none fixed inset-x-0 bottom-24 z-50 flex justify-center md:bottom-8">
         {msg && (
-          <div className="animate-rise rounded-lg bg-white px-4 py-3 text-sm font-semibold text-black shadow-2xl">{msg}</div>
+          <div className="animate-rise rounded-lg bg-ink px-4 py-3 text-sm font-semibold text-white shadow-2xl">{msg}</div>
         )}
       </div>
     </ToastCtx.Provider>

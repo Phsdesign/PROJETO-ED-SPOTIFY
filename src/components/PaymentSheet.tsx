@@ -31,7 +31,7 @@ export function PaymentSheet({ row, onClose }: { row: Installment | null; onClos
 
   return (
     <Sheet open={!!row} onClose={onClose} title="Pagamento do mês">
-      <div className="flex items-center gap-4 rounded-xl bg-surface p-4">
+      <div className="flex items-center gap-4 rounded-xl bg-surface shadow-soft p-4">
         <Avatar member={m} size={56} />
         <div>
           <p className="text-lg font-bold">{m?.name}</p>
@@ -65,7 +65,7 @@ export function PaymentSheet({ row, onClose }: { row: Installment | null; onClos
         <button
           onClick={() => save('pendente')}
           className={`inline-flex items-center justify-center gap-2 rounded-full border px-4 py-3 font-bold transition ${
-            row.status === 'pendente' ? 'border-pending text-pending' : 'border-[#535353] text-white hover:border-white'
+            row.status === 'pendente' ? 'border-pending text-pending' : 'border-line-strong text-ink hover:border-ink'
           }`}
         >
           <Clock size={17} /> Pendente

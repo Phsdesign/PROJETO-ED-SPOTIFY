@@ -30,7 +30,7 @@ export default function Members() {
             <button
               key={m.id}
               onClick={() => setEditing(m)}
-              className={`group rounded-lg p-3 text-left transition hover:bg-surface md:p-4 ${m.active ? '' : 'opacity-50'}`}
+              className={`group rounded-lg p-3 text-left transition hover:bg-surface shadow-soft md:p-4 ${m.active ? '' : 'opacity-50'}`}
             >
               <div className="relative">
                 {m.photo ? (
@@ -109,13 +109,13 @@ function MemberSheet({ member, onClose }: { member: Member; onClose: () => void 
             <Field label="Nome">
               <input className={inputCls} value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} placeholder="Nome do membro" autoFocus={isNew} />
             </Field>
-            <label className="flex items-center justify-between rounded-lg bg-surface p-4">
+            <label className="flex items-center justify-between rounded-lg bg-surface shadow-soft p-4">
               <span>
                 <span className="block font-semibold">Membro ativo</span>
                 <span className="block text-xs text-subtle">Inativos continuam no histórico.</span>
               </span>
               <input type="checkbox" className="peer sr-only" checked={draft.active} onChange={(e) => setDraft({ ...draft, active: e.target.checked })} />
-              <span className="relative h-6 w-11 rounded-full bg-[#535353] transition peer-checked:bg-brand after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-white after:transition peer-checked:after:translate-x-5" />
+              <span className="relative h-6 w-11 rounded-full bg-line-strong transition peer-checked:bg-brand after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-white after:transition peer-checked:after:translate-x-5" />
             </label>
           </div>
 

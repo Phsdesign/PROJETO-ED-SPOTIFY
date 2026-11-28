@@ -37,7 +37,7 @@ export default function Cycle() {
   return (
     <div>
       <PageHeader eyebrow={`${v.cycle.label}${isCurrent ? ' • ano atual' : ''}`} title={`Ano ${v.cycle.yearNumber}`}>
-        <p className="mt-2 text-sm text-white/70">
+        <p className="mt-2 text-sm text-muted">
           {v.paidCount} de {v.rows.length} meses pagos • {brl(v.paidCents)} recebidos
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -55,7 +55,7 @@ export default function Cycle() {
               key={c.id}
               onClick={() => setCycleId(c.id)}
               className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
-                c.id === v.cycle.id ? 'bg-white text-black' : 'bg-white/10 hover:bg-white/20'
+                c.id === v.cycle.id ? 'bg-ink text-white' : 'bg-black/[0.05] hover:bg-black/10'
               }`}
             >
               Ano {c.yearNumber}
@@ -72,7 +72,7 @@ export default function Cycle() {
         </div>
 
         <div className="xl:sticky xl:top-6 xl:self-start">
-          <div className="rounded-xl bg-surface p-5">
+          <div className="rounded-xl bg-surface shadow-soft p-5">
             <SectionTitle>Ordem do rodízio</SectionTitle>
             <p className="-mt-2 mb-4 text-xs text-subtle">Vale para os meses ainda pendentes deste ano. Cada vaga paga um mês em cada semestre.</p>
             <ol className="space-y-1">
@@ -80,7 +80,7 @@ export default function Cycle() {
                 const m = v.member(r.memberId)
                 const first = v.rows.find((x) => x.position === r.position && x.semester === 1)
                 return (
-                  <li key={r.position} className="flex items-center gap-3 rounded-md px-2 py-1.5 hover:bg-white/5">
+                  <li key={r.position} className="flex items-center gap-3 rounded-md px-2 py-1.5 hover:bg-black/[0.03]">
                     <span className="w-4 text-sm text-muted tabular-nums">{r.position}</span>
                     <Avatar member={m} size={36} />
                     <span className="min-w-0 flex-1">
@@ -89,10 +89,10 @@ export default function Cycle() {
                         {first && monthLabel(first.refMonth).slice(0, 3)} e {monthLabel(r.refMonth).slice(0, 3)}
                       </span>
                     </span>
-                    <button disabled={i === 0} onClick={() => movePosition(v.cycle.id, r.position, -1)} className="grid size-8 place-items-center rounded-full text-muted hover:bg-hover hover:text-white disabled:opacity-20" aria-label="Subir">
+                    <button disabled={i === 0} onClick={() => movePosition(v.cycle.id, r.position, -1)} className="grid size-8 place-items-center rounded-full text-muted hover:bg-hover hover:text-ink disabled:opacity-20" aria-label="Subir">
                       <ArrowUp size={16} />
                     </button>
-                    <button disabled={i === order.length - 1} onClick={() => movePosition(v.cycle.id, r.position, 1)} className="grid size-8 place-items-center rounded-full text-muted hover:bg-hover hover:text-white disabled:opacity-20" aria-label="Descer">
+                    <button disabled={i === order.length - 1} onClick={() => movePosition(v.cycle.id, r.position, 1)} className="grid size-8 place-items-center rounded-full text-muted hover:bg-hover hover:text-ink disabled:opacity-20" aria-label="Descer">
                       <ArrowDown size={16} />
                     </button>
                   </li>
@@ -155,12 +155,12 @@ function AddYearSheet({ onClose, onCreated }: { onClose: () => void; onCreated: 
 
   return (
     <Sheet open onClose={onClose} title="Adicionar ano">
-      <div className="grid grid-cols-2 gap-2 rounded-full bg-surface p-1">
+      <div className="grid grid-cols-2 gap-2 rounded-full bg-surface shadow-soft p-1">
         {(['proximo', 'anterior'] as const).map((k) => (
           <button
             key={k}
             onClick={() => setKind(k)}
-            className={`rounded-full py-2.5 text-sm font-bold transition ${kind === k ? 'bg-white text-black' : 'text-muted hover:text-white'}`}
+            className={`rounded-full py-2.5 text-sm font-bold transition ${kind === k ? 'bg-ink text-white' : 'text-muted hover:text-ink'}`}
           >
             {k === 'proximo' ? `Próximo (Ano ${last.yearNumber + 1})` : `Anterior (Ano ${first.yearNumber - 1})`}
           </button>
@@ -278,7 +278,7 @@ function EditYearSheet({ cycle, onClose }: { cycle: CycleT; onClose: () => void 
                     toast(`Ano ${cycle.yearNumber} excluído`)
                     onClose()
                   }}
-                  className="rounded-full bg-danger py-2.5 text-sm font-bold text-black"
+                  className="rounded-full bg-danger py-2.5 text-sm font-bold text-white"
                 >
                   Excluir
                 </button>
@@ -293,13 +293,13 @@ function EditYearSheet({ cycle, onClose }: { cycle: CycleT; onClose: () => void 
 
 function Toggle({ label, hint, checked, onChange }: { label: string; hint?: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
-    <label className="flex cursor-pointer items-center justify-between gap-4 rounded-lg bg-surface p-4">
+    <label className="flex cursor-pointer items-center justify-between gap-4 rounded-lg bg-surface shadow-soft p-4">
       <span>
         <span className="block text-sm font-semibold">{label}</span>
         {hint && <span className="block text-xs text-subtle">{hint}</span>}
       </span>
       <input type="checkbox" className="peer sr-only" checked={checked} onChange={(e) => onChange(e.target.checked)} />
-      <span className="relative h-6 w-11 shrink-0 rounded-full bg-[#535353] transition peer-checked:bg-brand after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-white after:transition peer-checked:after:translate-x-5" />
+      <span className="relative h-6 w-11 shrink-0 rounded-full bg-line-strong transition peer-checked:bg-brand after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-white after:transition peer-checked:after:translate-x-5" />
     </label>
   )
 }

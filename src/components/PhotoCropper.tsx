@@ -16,10 +16,10 @@ export function PhotoPicker({ onPick }: { onPick: (dataUrl: string) => void }) {
   }
   return (
     <div className="flex gap-2">
-      <button type="button" onClick={() => cam.current?.click()} className="flex flex-1 items-center justify-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-bold text-black transition hover:scale-[1.03]">
+      <button type="button" onClick={() => cam.current?.click()} className="flex flex-1 items-center justify-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-bold text-ink transition hover:scale-[1.03]">
         <Camera size={16} /> Tirar foto
       </button>
-      <button type="button" onClick={() => gal.current?.click()} className="flex flex-1 items-center justify-center gap-2 rounded-full border border-[#535353] px-4 py-2.5 text-sm font-bold transition hover:border-white">
+      <button type="button" onClick={() => gal.current?.click()} className="flex flex-1 items-center justify-center gap-2 rounded-full border border-line-strong px-4 py-2.5 text-sm font-bold transition hover:border-ink">
         <ImagePlus size={16} /> Galeria
       </button>
       <input ref={cam} type="file" accept="image/*" capture="user" hidden onChange={(e) => handle(e.target.files?.[0])} />
@@ -84,10 +84,10 @@ export function PhotoCropper({ src, onDone, onCancel }: { src: string; onDone: (
       </label>
       <p className="text-xs text-subtle">Arraste a foto para posicionar o rosto.</p>
       <div className="grid w-full grid-cols-2 gap-2">
-        <button type="button" onClick={onCancel} className="rounded-full border border-[#535353] py-2.5 text-sm font-bold hover:border-white">
+        <button type="button" onClick={onCancel} className="rounded-full border border-line-strong py-2.5 text-sm font-bold hover:border-ink">
           Cancelar
         </button>
-        <button type="button" onClick={finish} className="rounded-full bg-brand py-2.5 text-sm font-bold text-black hover:bg-[#3be477]">
+        <button type="button" onClick={finish} className="rounded-full bg-brand py-2.5 text-sm font-bold text-white hover:bg-brand-dark">
           Usar foto
         </button>
       </div>

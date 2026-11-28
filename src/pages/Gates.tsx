@@ -23,7 +23,7 @@ function Splash({ text = 'Carregando...' }: { text?: string }) {
 
 function Message({ title, text, action }: { title: string; text: string; action?: ReactNode }) {
   return (
-    <div className="grid min-h-dvh place-items-center bg-gradient-to-b from-[#1f4d33] via-page to-deep px-6 text-center">
+    <div className="grid min-h-dvh place-items-center bg-gradient-to-b from-brand/10 via-page to-deep px-6 text-center">
       <div className="max-w-sm">
         <SearchX size={40} className="mx-auto text-muted" />
         <h1 className="mt-4 text-2xl font-extrabold">{title}</h1>
@@ -122,7 +122,7 @@ function RemoteAdmin() {
         title="Nenhum grupo nesta conta"
         text={`A conta ${session.user.email} ainda não tem grupo. Rode o seed.sql no Supabase com este e-mail.`}
         action={
-          <button onClick={logout} className="rounded-full border border-[#535353] px-5 py-2.5 text-sm font-bold hover:border-white">
+          <button onClick={logout} className="rounded-full border border-line-strong px-5 py-2.5 text-sm font-bold hover:border-ink">
             Sair
           </button>
         }
@@ -147,7 +147,7 @@ export function RootRedirect() {
       title="Rodízio"
       text="Abra o link do grupo que o dono mandou. Se você é o dono, entre no painel."
       action={
-        <Link to="/painel" className="rounded-full bg-brand px-6 py-3 font-bold text-black">
+        <Link to="/painel" className="rounded-full bg-brand px-6 py-3 font-bold text-white">
           Área do dono
         </Link>
       }

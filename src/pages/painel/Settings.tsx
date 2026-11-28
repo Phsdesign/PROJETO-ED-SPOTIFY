@@ -7,7 +7,7 @@ import { newId, useStore } from '../../data/store'
 import type { Group, PixKeyType } from '../../data/types'
 import { brl } from '../../lib/format'
 import { pixPayload } from '../../lib/pix'
-import { publicLink } from '../../lib/supabase'
+import { publicLink, supabase } from '../../lib/supabase'
 import { PageHeader } from './AdminShell'
 
 export default function Settings() {
@@ -107,6 +107,8 @@ export default function Settings() {
             </button>
           </section>
 
+          {mode === 'remote' && <PasswordSection />}
+
           <div className="sticky bottom-20 z-20 flex flex-wrap items-center gap-3 rounded-xl bg-white/95 shadow-soft p-3 backdrop-blur md:bottom-4">
             <button
               disabled={!dirty}
@@ -149,5 +151,45 @@ export default function Settings() {
         </aside>
       </div>
     </div>
+  )
+}
+
+function PasswordSection() {
+  const toast = useToast()
+  const [pw, setPw] = useState('')
+  const [pw2, setPw2] = useState('')
+  const [busy, setBusy] = useState(false)
+  const mismatch = pw2.length > 0 && pw !== pw2
+  const ok = pw.length >= 6 && pw === pw2
+
+  return (
+    <section className="space-y-3">
+      <h2 className="text-lg font-bold">Senha de acesso</h2>
+      <p className="text-sm text-muted">Troque a senha que você usa para entrar no painel. Mínimo de 6 caracteres.</p>
+      <div className="grid gap-4 md:grid-cols-2">
+        <Field label="Nova senha">
+          <input className={inputCls} type="password" autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} />
+        </Field>
+        <Field label="Repita a nova senha">
+          <input className={inputCls} type="password" autoComplete="new-password" value={pw2} onChange={(e) => setPw2(e.target.value)} />
+        </Field>
+      </div>
+      {mismatch && <p className="text-sm text-danger">As senhas não são iguais.</p>}
+      <button
+        disabled={!ok || busy}
+        onClick={async () => {
+          setBusy(true)
+          const { error } = await supabase!.auth.updateUser({ password: pw })
+          setBusy(false)
+          if (error) return toast(/weak|short|length/i.test(error.message) ? 'Senha muito fraca, use outra' : 'Não foi possível trocar a senha')
+          setPw('')
+          setPw2('')
+          toast('Senha alterada')
+        }}
+        className={btnGhost}
+      >
+        {busy ? 'Salvando...' : 'Trocar senha'}
+      </button>
+    </section>
   )
 }

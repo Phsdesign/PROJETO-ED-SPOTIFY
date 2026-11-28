@@ -12,7 +12,7 @@ const key = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) || DE
 export const remoteEnabled = import.meta.env.MODE !== 'artifact' && Boolean(url && key)
 
 export const supabase: SupabaseClient | null = remoteEnabled
-  ? createClient(url!, key!, { auth: { flowType: 'pkce', persistSession: true, detectSessionInUrl: true } })
+  ? createClient(url!, key!, { auth: { flowType: 'implicit', persistSession: true, detectSessionInUrl: true } })
   : null
 
 export const useHashRouter = import.meta.env.VITE_ROUTER === 'hash'

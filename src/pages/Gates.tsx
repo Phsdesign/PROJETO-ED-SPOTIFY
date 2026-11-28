@@ -2,7 +2,7 @@
 import type { Session } from '@supabase/supabase-js'
 import { Loader2, SearchX } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { fetchOwner, fetchPublic } from '../data/remote'
 import { StoreProvider } from '../data/store'
 import type { DB } from '../data/types'
@@ -142,6 +142,15 @@ export function AdminGate() {
 }
 
 export function RootRedirect() {
+  const navigate = useNavigate()
+  // Quem chega pelo link de convite ou de login já fica com sessão: vai direto ao painel.
+  useEffect(() => {
+    if (!supabase) return
+    const go = (has: boolean) => has && navigate('/painel', { replace: true })
+    supabase.auth.getSession().then(({ data }) => go(!!data.session))
+    const { data } = supabase.auth.onAuthStateChange((_e, s) => go(!!s))
+    return () => data.subscription.unsubscribe()
+  }, [navigate])
   return (
     <Message
       title="Família Spotify"

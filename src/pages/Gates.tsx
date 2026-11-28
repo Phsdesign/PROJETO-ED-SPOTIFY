@@ -6,7 +6,8 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { fetchHome, fetchOwner, fetchPublic } from '../data/remote'
 import { StoreProvider } from '../data/store'
 import type { DB } from '../data/types'
-import { remoteEnabled, supabase } from '../lib/supabase'
+import { isRecoveryLink, remoteEnabled, supabase } from '../lib/supabase'
+import { btnPrimary, inputCls } from '../components/Sheet'
 import AdminShell, { AuthProvider } from './painel/AdminShell'
 import Login from './painel/Login'
 import PublicGroup from './PublicGroup'
@@ -103,10 +104,14 @@ function RemoteAdmin() {
   const [session, setSession] = useState<Session | null | undefined>(undefined)
   const [db, setDb] = useState<DB | null | undefined>(undefined)
   const [error, setError] = useState(false)
+  const [mustSetPassword, setMustSetPassword] = useState(isRecoveryLink)
 
   useEffect(() => {
     supabase!.auth.getSession().then(({ data }) => setSession(data.session))
-    const { data } = supabase!.auth.onAuthStateChange((_e, s) => setSession(s))
+    const { data } = supabase!.auth.onAuthStateChange((e, s) => {
+      setSession(s)
+      if (e === 'PASSWORD_RECOVERY') setMustSetPassword(true)
+    })
     return () => data.subscription.unsubscribe()
   }, [])
 
@@ -121,6 +126,7 @@ function RemoteAdmin() {
 
   if (session === undefined) return <Splash />
   if (!session) return <Login />
+  if (mustSetPassword) return <SetPassword onDone={() => setMustSetPassword(false)} />
   const logout = () => {
     supabase!.auth.signOut()
   }
@@ -171,5 +177,51 @@ export function RootRedirect() {
         </Link>
       }
     />
+  )
+}
+
+/** Tela que aparece ao abrir o link de "criar/redefinir senha" do e-mail. */
+function SetPassword({ onDone }: { onDone: () => void }) {
+  const [pw, setPw] = useState('')
+  const [pw2, setPw2] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const ok = pw.length >= 6 && pw === pw2
+
+  return (
+    <div className="grid min-h-dvh place-items-center bg-gradient-to-b from-brand/10 via-page to-deep px-5">
+      <form
+        className="w-full max-w-[420px] space-y-4 rounded-2xl bg-white p-8 shadow-soft md:p-10"
+        onSubmit={async (e) => {
+          e.preventDefault()
+          if (!ok || busy) return
+          setBusy(true)
+          setError('')
+          const { error } = await supabase!.auth.updateUser({ password: pw })
+          setBusy(false)
+          if (error) setError(/weak|short|length/i.test(error.message) ? 'Senha muito fraca. Use pelo menos 6 caracteres.' : 'Não foi possível salvar a senha.')
+          else {
+            history.replaceState(null, '', location.pathname)
+            onDone()
+          }
+        }}
+      >
+        <h1 className="text-center text-2xl font-extrabold tracking-tight">Crie sua senha</h1>
+        <p className="text-center text-sm text-muted">Mínimo de 6 caracteres. Você vai usar essa senha para entrar no painel.</p>
+        <label className="block">
+          <span className="mb-1.5 block text-sm font-semibold">Nova senha</span>
+          <input className={inputCls} type="password" autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} autoFocus />
+        </label>
+        <label className="block">
+          <span className="mb-1.5 block text-sm font-semibold">Repita a senha</span>
+          <input className={inputCls} type="password" autoComplete="new-password" value={pw2} onChange={(e) => setPw2(e.target.value)} />
+        </label>
+        {pw2 && pw !== pw2 && <p className="text-sm text-danger">As senhas não são iguais.</p>}
+        {error && <p className="rounded-md bg-danger/10 px-3 py-2 text-sm text-danger">{error}</p>}
+        <button type="submit" disabled={!ok || busy} className={`${btnPrimary} w-full py-3.5`}>
+          {busy ? 'Salvando...' : 'Salvar senha e entrar'}
+        </button>
+      </form>
+    </div>
   )
 }

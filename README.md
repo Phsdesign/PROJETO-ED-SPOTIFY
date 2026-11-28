@@ -19,7 +19,7 @@ npm run dev          # http://localhost:5173 (modo prévia se não houver .env.l
 
 ### 1. Supabase
 1. Crie um projeto em supabase.com (plano Free, região São Paulo).
-2. **SQL Editor** → cole e rode `supabase/migrations/0001_schema.sql`.
+2. **SQL Editor** → cole e rode `supabase/migrations/20261128000000_schema.sql`.
 3. **Authentication → Users → Add user**: crie o usuário do dono (e-mail e senha, marque "Auto Confirm").
 4. **SQL Editor** → abra `supabase/seed.sql`, troque `EMAIL_DO_DONO@exemplo.com` pelo e-mail do passo 3 e rode. A mensagem final mostra o link público do grupo.
 5. **Authentication → Sign In / Providers**: desligue "Allow new users to sign up" (só o dono entra).
@@ -46,7 +46,7 @@ O cron roda todo dia às 06:17 (Brasília) e consulta o banco para o projeto Fre
 
 | Pasta / arquivo | O que é |
 | --- | --- |
-| `supabase/migrations/0001_schema.sql` | Tabelas, RLS, função pública `get_public_group`, bucket de fotos |
+| `supabase/migrations/20261128000000_schema.sql` | Tabelas, RLS, função pública `get_public_group`, bucket de fotos |
 | `supabase/seed.sql` | Dados reais do Ano 7 e Ano 8 |
 | `src/data/remote.ts` | Leitura e gravação no Supabase (só envia o que mudou) |
 | `src/data/store.tsx` | Estado do app; modo prévia, banco ou somente leitura |

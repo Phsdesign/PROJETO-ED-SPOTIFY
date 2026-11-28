@@ -11,7 +11,7 @@
   // Todo dia às 06:17 (horário de Brasília = 09:17 UTC)
   "triggers": { "crons": ["17 9 * * *"] },
   "vars": {
-    "SUPABASE_URL": "https://SEU-PROJETO.supabase.co",
+    "SUPABASE_URL": "https://ermpwhgzkekwegowjzmf.supabase.co",
     "SUPABASE_ANON_KEY": "sua-chave-anon-publica"
   }
   // Backup semanal (opcional): crie o bucket com `npx wrangler r2 bucket create rodizio-backups`,

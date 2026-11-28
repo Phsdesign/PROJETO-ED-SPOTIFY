@@ -12,7 +12,7 @@ const key = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) || DE
 export const remoteEnabled = import.meta.env.MODE !== 'artifact' && Boolean(url && key)
 
 /** Link de "criar/redefinir senha" vindo do e-mail (lido antes do cliente consumir a URL). */
-export const isRecoveryLink = typeof location !== 'undefined' && /type=recovery/.test(location.hash + location.search)
+export const isRecoveryLink = typeof location !== 'undefined' && /type=(recovery|invite)/.test(location.hash + location.search)
 
 export const supabase: SupabaseClient | null = remoteEnabled
   ? createClient(url!, key!, { auth: { flowType: 'implicit', persistSession: true, detectSessionInUrl: true } })

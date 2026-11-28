@@ -2,7 +2,7 @@ import { BrowserRouter, HashRouter, Navigate, Route, Routes } from 'react-router
 import { ToastProvider } from './components/ui'
 import { StoreProvider } from './data/store'
 import { remoteEnabled, useHashRouter } from './lib/supabase'
-import { AdminGate, PublicGate, RootRedirect } from './pages/Gates'
+import { AdminGate, PublicGate } from './pages/Gates'
 import Cycle from './pages/painel/Cycle'
 import HistoryPage from './pages/painel/HistoryPage'
 import Home from './pages/painel/Home'
@@ -14,7 +14,7 @@ const Router = useHashRouter ? HashRouter : BrowserRouter
 function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={remoteEnabled ? <RootRedirect /> : <Navigate to="/g/familia-spotify" replace />} />
+      <Route path="/" element={remoteEnabled ? <PublicGate home /> : <Navigate to="/g/familia-spotify" replace />} />
       <Route path="/g/:slug" element={<PublicGate />} />
       <Route path="/painel" element={<AdminGate />}>
         <Route index element={<Home />} />

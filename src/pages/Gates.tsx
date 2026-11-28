@@ -3,7 +3,7 @@ import type { Session } from '@supabase/supabase-js'
 import { Loader2, SearchX } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { fetchOwner, fetchPublic } from '../data/remote'
+import { fetchHome, fetchOwner, fetchPublic } from '../data/remote'
 import { StoreProvider } from '../data/store'
 import type { DB } from '../data/types'
 import { remoteEnabled, supabase } from '../lib/supabase'
@@ -36,18 +36,28 @@ function Message({ title, text, action }: { title: string; text: string; action?
 
 /* ---------------- Página pública ---------------- */
 
-export function PublicGate() {
+export function PublicGate({ home = false }: { home?: boolean }) {
   const { slug = '' } = useParams()
   const [params] = useSearchParams()
   const token = params.get('t') ?? ''
+  const navigate = useNavigate()
   const [state, setState] = useState<{ db?: DB | null; error?: boolean }>({})
 
   useEffect(() => {
     if (!remoteEnabled) return
-    fetchPublic(slug, token)
+    ;(home ? fetchHome() : fetchPublic(slug, token))
       .then((db) => setState({ db }))
       .catch(() => setState({ error: true }))
-  }, [slug, token])
+  }, [home, slug, token])
+
+  // Quem volta do link de login do e-mail cai na página inicial: manda para o painel.
+  useEffect(() => {
+    if (!home || !supabase) return
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event === 'SIGNED_IN') navigate('/painel', { replace: true })
+    })
+    return () => data.subscription.unsubscribe()
+  }, [home, navigate])
 
   if (!remoteEnabled) return <PublicGroup />
   if (state.error) return <Message title="Sem conexão" text="Não foi possível carregar o grupo agora. Tente de novo em instantes." />

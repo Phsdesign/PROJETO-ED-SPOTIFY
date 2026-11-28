@@ -91,6 +91,17 @@ const sortDB = (db: DB): DB => ({
 export async function fetchPublic(slug: string, token: string): Promise<DB | null> {
   const { data, error } = await supabase!.rpc('get_public_group', { p_slug: slug, p_token: token })
   if (error) throw error
+  return toPublicDB(data)
+}
+
+/** Página inicial: o grupo do site, sem precisar do código no link. */
+export async function fetchHome(): Promise<DB | null> {
+  const { data, error } = await supabase!.rpc('get_home_group')
+  if (error) throw error
+  return toPublicDB(data)
+}
+
+function toPublicDB(data: any): DB | null {
   if (!data) return null
   return sortDB({
     group: toGroup(data.group),

@@ -24,4 +24,4 @@ export const photoUrl = (path?: string | null) =>
 export const publicLink = (slug: string, token: string) =>
   useHashRouter
     ? `${location.origin}${location.pathname}#/g/${slug}?t=${token}`
-    : `${location.origin}/g/${slug}?t=${token}`
+    : `${location.origin}/`

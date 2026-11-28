@@ -12,7 +12,6 @@ export default function Login({ onLocalLogin }: { onLocalLogin?: (email: string)
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const [resetSent, setResetSent] = useState(false)
   const valid = /\S+@\S+\.\S+/.test(email) && password.length > 0
 
   const submit = async () => {
@@ -68,33 +67,6 @@ export default function Login({ onLocalLogin }: { onLocalLogin?: (email: string)
             {busy ? 'Entrando...' : 'Entrar'}
           </button>
         </form>
-
-        {remoteEnabled && (
-          <div className="mt-5 text-center">
-            {resetSent ? (
-              <p className="rounded-md bg-brand/10 px-3 py-2 text-sm text-brand-dark">
-                Enviamos um link para {email}. Abra o e-mail e crie sua senha.
-              </p>
-            ) : (
-              <button
-                type="button"
-                disabled={busy}
-                onClick={async () => {
-                  setError('')
-                  if (!/\S+@\S+\.\S+/.test(email)) return setError('Digite seu e-mail acima primeiro.')
-                  setBusy(true)
-                  const { error } = await supabase!.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${location.origin}/painel` })
-                  setBusy(false)
-                  if (error) setError(/rate limit|seconds/i.test(error.message) ? 'Muitos pedidos. Espere alguns minutos.' : 'Não foi possível enviar o link.')
-                  else setResetSent(true)
-                }}
-                className="text-sm font-semibold text-muted hover:text-ink"
-              >
-                Primeiro acesso ou esqueci a senha
-              </button>
-            )}
-          </div>
-        )}
 
         <Link to="/" className="mt-8 flex items-center justify-center gap-1.5 text-sm font-semibold text-muted hover:text-ink">
           <ArrowLeft size={15} /> Voltar

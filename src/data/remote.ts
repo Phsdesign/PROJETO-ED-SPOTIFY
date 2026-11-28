@@ -137,7 +137,7 @@ export async function fetchOwner(): Promise<DB | null> {
 async function uploadPhoto(dataUrl: string, groupId: string, memberId: string) {
   const blob = await (await fetch(dataUrl)).blob()
   const path = `${groupId}/${memberId}-${Date.now()}.webp`
-  const { error } = await supabase!.storage.from('avatars').upload(path, blob, { contentType: blob.type || 'image/webp', upsert: true })
+  const { error } = await supabase!.storage.from('avatars').upload(path, blob, { contentType: blob.type || 'image/webp', upsert: false })
   if (error) throw error
   return path
 }

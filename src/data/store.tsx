@@ -40,6 +40,7 @@ interface Store {
   db: DB
   mode: StoreMode
   sync: SyncState
+  retrySync: () => void
   activeCycle: Cycle
   updateGroup: (patch: Partial<Group>) => void
   upsertMember: (m: Member) => void
@@ -59,14 +60,16 @@ const Ctx = createContext<Store | null>(null)
 export function StoreProvider({ children, initial, mode = 'local' }: { children: ReactNode; initial?: DB; mode?: StoreMode }) {
   const [db, setDb] = useState<DB>(() => initial ?? load())
   const [sync, setSync] = useState<SyncState>('idle')
-  const prevRef = useRef(db)
+  // Último estado confirmado pelo banco: se um envio falhar, o próximo reenvia tudo o que ficou pendente.
+  const syncedRef = useRef(db)
+  const lastLocalRef = useRef(db)
   const queue = useRef(Promise.resolve())
+  const [retryTick, setRetryTick] = useState(0)
 
   useEffect(() => {
-    const prev = prevRef.current
-    prevRef.current = db
-    if (prev === db) return
     if (mode === 'local') {
+      if (lastLocalRef.current === db) return
+      lastLocalRef.current = db
       try {
         localStorage.setItem(KEY, JSON.stringify(db))
       } catch {
@@ -75,20 +78,24 @@ export function StoreProvider({ children, initial, mode = 'local' }: { children:
       return
     }
     if (mode !== 'remote') return
-    // Envia em fila para o banco, na ordem das alterações.
-    setSync('saving')
-    queue.current = queue.current
-      .then(() =>
-        syncDiff(prev, db, (id, patch) =>
+    const target = db
+    queue.current = queue.current.then(async () => {
+      if (syncedRef.current === target) return
+      setSync('saving')
+      try {
+        await syncDiff(syncedRef.current, target, (id, patch) =>
           setDb((d) => ({ ...d, members: d.members.map((m) => (m.id === id ? { ...m, ...patch } : m)) })),
-        ),
-      )
-      .then(() => setSync('idle'))
-      .catch((e) => {
+        )
+        syncedRef.current = target
+        setSync('idle')
+      } catch (e) {
         console.error(e)
         setSync('error')
-      })
-  }, [db, mode])
+      }
+    })
+  }, [db, mode, retryTick])
+
+  const retrySync = useCallback(() => setRetryTick((n) => n + 1), [])
 
   const activeCycle = useMemo(
     () => db.cycles.find((c) => c.status === 'ativo') ?? db.cycles[0],
@@ -222,8 +229,8 @@ export function StoreProvider({ children, initial, mode = 'local' }: { children:
   const reset = useCallback(() => setDb(seed()), [])
 
   const value = useMemo(
-    () => ({ db, mode, sync, activeCycle, updateGroup, upsertMember, toggleStatus, updateInstallment, replaceInSlot, movePosition, addCycle, updateCycle, setCurrentCycle, deleteCycle, reset }),
-    [db, mode, sync, activeCycle, updateGroup, upsertMember, toggleStatus, updateInstallment, replaceInSlot, movePosition, addCycle, updateCycle, setCurrentCycle, deleteCycle, reset],
+    () => ({ db, mode, sync, retrySync, activeCycle, updateGroup, upsertMember, toggleStatus, updateInstallment, replaceInSlot, movePosition, addCycle, updateCycle, setCurrentCycle, deleteCycle, reset }),
+    [db, mode, sync, retrySync, activeCycle, updateGroup, upsertMember, toggleStatus, updateInstallment, replaceInSlot, movePosition, addCycle, updateCycle, setCurrentCycle, deleteCycle, reset],
   )
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

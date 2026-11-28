@@ -20,10 +20,15 @@ export const AuthProvider = AuthCtx.Provider
 export const useAuth = () => useContext(AuthCtx)
 
 function SyncBadge() {
-  const { mode, sync } = useStore()
+  const { mode, sync, retrySync } = useStore()
   if (mode === 'local') return <span className="rounded-full bg-black/[0.05] px-2 py-0.5 text-[11px] font-semibold text-muted">Prévia</span>
   if (sync === 'saving') return <span className="flex items-center gap-1 text-[11px] font-semibold text-muted"><Loader2 size={12} className="animate-spin" /> Salvando</span>
-  if (sync === 'error') return <span className="flex items-center gap-1 text-[11px] font-semibold text-danger"><CloudOff size={12} /> Erro ao salvar</span>
+  if (sync === 'error')
+    return (
+      <button onClick={retrySync} className="flex items-center gap-1 text-[11px] font-semibold text-danger hover:underline" title="Tentar salvar de novo">
+        <CloudOff size={12} /> Erro ao salvar. Tentar de novo
+      </button>
+    )
   return <span className="flex items-center gap-1 text-[11px] font-semibold text-brand"><Cloud size={12} /> Salvo</span>
 }
 

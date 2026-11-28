@@ -193,3 +193,9 @@ returns jsonb language sql stable security definer set search_path = public
 as $$ select public.get_public_group(g.slug, g.public_token) from public.groups g order by g.created_at limit 1 $$;
 revoke all on function public.get_home_group() from public;
 grant execute on function public.get_home_group() to anon, authenticated;
+
+-- O envio de fotos também precisa de leitura do dono nos arquivos do grupo.
+drop policy if exists avatars_owner_select on storage.objects;
+create policy avatars_owner_select on storage.objects
+  for select to authenticated
+  using (bucket_id = 'avatars' and public.is_group_owner(((storage.foldername(name))[1])::uuid));

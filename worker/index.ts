@@ -13,7 +13,7 @@ interface Env {
 async function keepAlive(env: Env) {
   const res = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/keep_alive`, {
     method: 'POST',
-    headers: { apikey: env.SUPABASE_ANON_KEY, Authorization: `Bearer ${env.SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' },
+    headers: { apikey: env.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
     body: '{}',
   })
   if (!res.ok) throw new Error(`keep_alive falhou: ${res.status}`)
@@ -25,7 +25,7 @@ async function backup(env: Env) {
   const tables = ['groups', 'members', 'cycles', 'installments']
   const dump: Record<string, unknown> = { created_at: new Date().toISOString() }
   for (const t of tables) {
-    const res = await fetch(`${env.SUPABASE_URL}/rest/v1/${t}?select=*`, { headers: { apikey: key, Authorization: `Bearer ${key}` } })
+    const res = await fetch(`${env.SUPABASE_URL}/rest/v1/${t}?select=*`, { headers: { apikey: key } })
     if (!res.ok) throw new Error(`backup ${t} falhou: ${res.status}`)
     dump[t] = await res.json()
   }
